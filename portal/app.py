@@ -111,6 +111,7 @@ def logout():
     session.clear()
     return redirect(url_for("login"))
 
+@app.route("/health")   # Cloud Run reserves paths ending in "z"; /healthz never reaches the container
 @app.route("/healthz")
 def healthz():
     return {"status": "ok", "host": HOST, "target": TARGET}
