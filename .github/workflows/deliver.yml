@@ -106,7 +106,7 @@ jobs:
       - name: Smoke test
         run: |
           URL="${{ steps.deploy.outputs.url }}"
-          curl -fsS "$URL/healthz"
+          curl -fsS "$URL/health"
           if curl -fsS "$URL/version" 2>/dev/null | grep -q "${GITHUB_SHA::7}"; then
             echo "/version reports ${GITHUB_SHA::7}: the right build is live."
           else
@@ -138,7 +138,7 @@ jobs:
           echo "url=$(gcloud run services describe "$SVC" --region "$REGION" --format='value(status.url)')" >> "$GITHUB_OUTPUT"
       - name: Smoke test
         run: |
-          curl -fsS "${{ steps.deploy.outputs.url }}/healthz"
+          curl -fsS "${{ steps.deploy.outputs.url }}/health"
           echo "### Prod: ${{ steps.deploy.outputs.url }}  (approved by a reviewer, smoke test passed)" >> "$GITHUB_STEP_SUMMARY"
 
   release:
