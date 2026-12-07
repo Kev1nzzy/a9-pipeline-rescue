@@ -106,7 +106,7 @@ jobs:
       - name: Smoke test
         run: |
           URL="${{ steps.deploy.outputs.url }}"
-          curl -fsS "$URL/health"
+          curl -fsS "$URL/healthz"
           if curl -fsS "$URL/version" 2>/dev/null | grep -q "${GITHUB_SHA::7}"; then
             echo "/version reports ${GITHUB_SHA::7}: the right build is live."
           else
